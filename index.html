@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YARI SYSTEMS | Mobile Ready</title>
+    
+    <!-- Fuentes Técnicas -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=JetBrains+Mono:wght@400;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --bg-panel: #111111;
+            --primary: #00f2ff;
+            --secondary: #7000ff;
+            --voltage: #ffcc00;
+            --text-main: #e0e0e0;
+            --font-tech: 'Rajdhani', sans-serif;
+            --font-code: 'JetBrains Mono', monospace;
+        }
+
+        * { box-sizing: border-box; }
+
+        body { 
+            font-family: var(--font-tech); 
+            background-color: var(--bg-deep);
+            background-image: 
+                linear-gradient(rgba(0, 242, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            margin: 0; padding: 0; 
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+        }
+
+        /* --- HEADER ADAPTADO --- */
+        header {
+            width: 100%; padding: 10px 15px;
+            background: rgba(10, 10, 10, 0.95);
+            border-bottom: 2px solid var(--primary);
+            display: flex; flex-direction: column; gap: 10px;
+            z-index: 100; flex-shrink: 0;
+        }
+        
+        @media (min-width: 768px) {
+            header { flex-direction: row; justify-content: space-between; padding: 15px 40px; }
+        }
+
+        .brand {
+            font-size: 1.4rem; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 2px;
+            display: flex; align-items: center; gap: 10px; justify-content: center;
+        }
+        .brand span { color: var(--primary); }
+
+        .nav-container { display: flex; gap: 5px; justify-content: center; width: 100%; }
+        .nav-btn { 
+            flex: 1; padding: 10px 5px; 
+            background: transparent; border: 1px solid #333;
+            color: #888; font-family: var(--font-tech); font-weight: 700; text-transform: uppercase; font-size: 0.75rem;
+            cursor: pointer; transition: 0.3s;
+            clip-path: polygon(5% 0, 100% 0, 100% 70%, 95% 100%, 0 100%, 0 30%);
+        }
+        .nav-btn.active { background: var(--primary); color: #000; border-color: var(--primary); }
+
+        /* --- MAIN CONTAINER --- */
+        .main-container { 
+            width: 100%; flex: 1; 
+            overflow-x: hidden; overflow-y: auto;
+            display: flex; flex-direction: column;
+        }
+        .hidden { display: none !important; }
+
+        /* --- DASHBOARD --- */
+        #view-home {
+            padding: 20px; display: flex; flex-direction: column; gap: 20px;
+        }
+        @media (min-width: 768px) {
+            #view-home { flex-direction: row; height: 80vh; padding: 40px; }
+        }
+
+        .dashboard-card {
+            flex: 1; background: rgba(15, 15, 15, 0.9);
+            border: 1px solid #333; border-radius: 15px;
+            padding: 30px 20px; display: flex; flex-direction: column;
+            align-items: center; text-align: center; cursor: pointer;
+        }
+        .dashboard-card:hover { border-color: var(--primary); background: #1a1a1a; }
+
+        .big-icon { width: 60px; height: 60px; stroke: var(--primary); margin-bottom: 20px; }
+
+        /* --- IDENTIFICADOR COLORES --- */
+        #view-color { padding: 20px; display: flex; flex-direction: column; align-items: center; }
+
+        .visual-area {
+            width: 100%; max-width: 600px; background: #080808; border: 1px solid #222; 
+            padding: 40px 10px; display: flex; justify-content: center; margin-bottom: 20px; 
+            border-radius: 15px; position: relative;
+        }
+        .resistor-body { 
+            position: relative; width: 100%; max-width: 400px; height: 80px;
+            background: linear-gradient(to bottom, #d1d5db 0%, #f3f4f6 30%, #9ca3af 100%);
+            border-radius: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .wire { position: absolute; width: 110%; height: 10px; background: #555; left: -5%; top: 35px; z-index: -1; }
+        .band { position: absolute; height: 100%; width: 12%; opacity: 0.9; }
+        .pos-1 { left: 15%; } .pos-2 { left: 30%; } .pos-3 { left: 45%; } .pos-4 { left: 60%; } .pos-last { right: 15%; }
+
+        .control-panel { 
+            width: 100%; display: grid; grid-template-columns: 1fr; gap: 15px; margin-bottom: 20px; 
+        }
+        @media (min-width: 600px) { .control-panel { grid-template-columns: 1fr 1fr; } }
+        
+        select { 
+            width: 100%; background: #111; border: 1px solid #444; color: #fff; 
+            padding: 12px; font-size: 1rem; border-radius: 8px;
+        }
+
+        .lcd-grid { 
+            width: 100%; display: grid; grid-template-columns: 1fr; gap: 15px; 
+        }
+        @media (min-width: 600px) { .lcd-grid { grid-template-columns: 1fr 1fr; } }
+
+        .lcd-box { background: #000; border: 1px solid #333; padding: 20px; border-radius: 10px; text-align: center; }
+        .lcd-val { font-size: 1.8rem; font-family: var(--font-code); color: var(--primary); }
+
+        /* --- CIRCUITOS --- */
+        #view-circuit { padding: 15px; }
+        .circuit-layout { display: flex; flex-direction: column; gap: 20px; }
+        @media (min-width: 992px) { .circuit-layout { flex-direction: row; } }
+
+        .sidebar { width: 100%; background: #111; padding: 15px; border-radius: 10px; border: 1px solid #333; }
+        @media (min-width: 992px) { .sidebar { width: 350px; } }
+
+        .right-panel { flex: 1; display: flex; flex-direction: column; gap: 15px; }
+
+        .results-bar {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px; 
+            background: #000; padding: 15px; border-radius: 10px;
+        }
+        @media (min-width: 600px) { .results-bar { grid-template-columns: repeat(4, 1fr); } }
+
+        .res-val { font-size: 1.2rem; font-family: var(--font-code); color: var(--primary); }
+
+        .canvas-area {
+            width: 100%; height: 350px; background: #080808; border-radius: 10px;
+            overflow: auto; border: 1px solid #333; position: relative;
+        }
+
+        .calc-log {
+            background: #0a0a0a; padding: 15px; border-radius: 10px;
+            font-size: 0.85rem; font-family: var(--font-code); color: #888;
+        }
+
+        /* --- UTILIDADES --- */
+        .btn-action { 
+            width: 100%; padding: 15px; background: var(--secondary); color: #fff; 
+            border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px;
+        }
+        .input-row { display: flex; gap: 10px; margin-bottom: 8px; }
+        input[type="number"] { 
+            flex: 1; background: #000; border: 1px solid #444; color: #fff; padding: 10px; border-radius: 5px; 
+        }
+
+        /* QR Oculto en móviles pequeños */
+        @media (max-width: 600px) { .qr-section { display: none; } }
+        .qr-section {
+            margin-top: 20px; padding: 10px; border: 1px dashed #444; display: flex; align-items: center; gap: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            YARI <span>SYSTEMS</span>
+        </div>
+        <nav class="nav-container">
+            <button id="btn-home" class="nav-btn active" onclick="go('home')">INICIO</button>
+            <button id="btn-color" class="nav-btn" onclick="go('color')">COLORES</button>
+            <button id="btn-circuit" class="nav-btn" onclick="go('circuit')">LABORATORIO</button>
+        </nav>
+    </header>
+
+    <div class="main-container">
+
+        <!-- DASHBOARD -->
+        <div id="view-home">
+            <div class="dashboard-card" onclick="go('color')">
+                <svg class="big-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                <h3>Resistencias</h3>
+                <p>Calcula valores por código de colores</p>
+            </div>
+            <div class="dashboard-card" onclick="go('circuit')">
+                <svg class="big-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="2" width="20" height="20" rx="2" ry="2"/>
+                    <path d="M7 12h10M12 7v10"/>
+                </svg>
+                <h3>Circuitos</h3>
+                <p>Análisis de mallas serie y paralelo</p>
+            </div>
+        </div>
+
+        <!-- COLOR DECODER -->
+        <div id="view-color" class="hidden">
+            <div style="display:flex; gap:10px; margin-bottom:20px;">
+                <button class="nav-btn" id="m4-btn" onclick="setMode(4)">4 Bandas</button>
+                <button class="nav-btn" id="m5-btn" onclick="setMode(5)">5 Bandas</button>
+            </div>
+
+            <div class="visual-area">
+                <div class="wire"></div>
+                <div class="resistor-body">
+                    <div id="bands-render"></div>
+                </div>
+            </div>
+
+            <div class="control-panel" id="color-ctrls"></div>
+
+            <div class="lcd-grid">
+                <div class="lcd-box">
+                    <div style="font-size:0.8rem; color:#666;">VALOR</div>
+                    <div class="lcd-val" id="res-disp">0 Ω</div>
+                </div>
+                <div class="lcd-box">
+                    <div style="font-size:0.8rem; color:#666;">TOLERANCIA</div>
+                    <div class="lcd-val" id="tol-disp" style="color:#fff;">±0%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CIRCUIT LAB -->
+        <div id="view-circuit" class="hidden">
+            <div class="circuit-layout">
+                <div class="sidebar">
+                    <label style="color:var(--voltage); font-weight:bold;">VOLTAJE FUENTE (V)</label>
+                    <input type="number" id="v-input" style="width:100%; font-size:1.5rem; margin-bottom:20px;" value="12" oninput="solve()">
+                    
+                    <div id="blocks-container"></div>
+                    
+                    <button class="btn-action" onclick="addBlock()">+ Bloque</button>
+                    <button class="btn-action" style="background:#333;" onclick="popBlock()">- Quitar</button>
+                </div>
+
+                <div class="right-panel">
+                    <div class="results-bar">
+                        <div class="res-item">
+                            <div style="font-size:0.7rem;">R TOTAL</div>
+                            <div class="res-val" id="rt-out">0</div>
+                        </div>
+                        <div class="res-item">
+                            <div style="font-size:0.7rem;">I TOTAL</div>
+                            <div class="res-val" id="it-out">0</div>
+                        </div>
+                        <div class="res-item">
+                            <div style="font-size:0.7rem;">P TOTAL</div>
+                            <div class="res-val" id="pt-out">0</div>
+                        </div>
+                        <div class="res-item">
+                            <div style="font-size:0.7rem;">VOLTAJE</div>
+                            <div class="res-val" id="vt-out" style="color:var(--voltage)">0</div>
+                        </div>
+                    </div>
+
+                    <div class="canvas-area">
+                        <canvas id="main-canvas"></canvas>
+                    </div>
+
+                    <div class="calc-log" id="calc-log"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const COLORS = [
+            {n:"Negro", h:"#1a1a1a", d:0, m:1, t:null}, {n:"Marrón", h:"#5d4037", d:1, m:10, t:1},
+            {n:"Rojo", h:"#b71c1c", d:2, m:100, t:2}, {n:"Naranja", h:"#e65100", d:3, m:1000, t:null},
+            {n:"Amarillo", h:"#fdd835", d:4, m:10000, t:null}, {n:"Verde", h:"#2e7d32", d:5, m:100000, t:0.5},
+            {n:"Azul", h:"#1565c0", d:6, m:1000000, t:0.25}, {n:"Violeta", h:"#7b1fa2", d:7, m:10000000, t:0.1},
+            {n:"Gris", h:"#757575", d:8, m:100000000, t:0.05}, {n:"Blanco", h:"#f5f5f5", d:9, m:1000000000, t:null},
+            {n:"Oro", h:"#FFD700", d:null, m:0.1, t:5}, {n:"Plata", h:"#C0C0C0", d:null, m:0.01, t:10}
+        ];
+
+        let appState = {
+            mode: 4,
+            blocks: [{ type:'series', r:[100, 220] }]
+        };
+
+        function go(view) {
+            document.querySelectorAll('[id^="view-"]').forEach(e => e.classList.add('hidden'));
+            document.querySelectorAll('.nav-btn').forEach(e => e.classList.remove('active'));
+            document.getElementById('view-'+view).classList.remove('hidden');
+            document.getElementById('btn-'+view).classList.add('active');
+            if(view === 'color') renderColorCtrls();
+            if(view === 'circuit') { renderBlocks(); solve(); }
+        }
+
+        function setMode(n) {
+            appState.mode = n;
+            document.getElementById('m4-btn').classList.toggle('active', n===4);
+            document.getElementById('m5-btn').classList.toggle('active', n===5);
+            renderColorCtrls();
+        }
+
+        function renderColorCtrls() {
+            const wrap = document.getElementById('color-ctrls');
+            wrap.innerHTML = '';
+            const labels = appState.mode === 4 
+                ? ['Cifra 1', 'Cifra 2', 'Multiplicador', 'Tolerancia']
+                : ['Cifra 1', 'Cifra 2', 'Cifra 3', 'Multiplicador', 'Tolerancia'];
+
+            labels.forEach((lbl, i) => {
+                const div = document.createElement('div');
+                let opts = `<option value="">${lbl}...</option>`;
+                COLORS.forEach(c => {
+                    let ok = true;
+                    const isDig = i < labels.length - 2 || (appState.mode===5 && i===2);
+                    const isMult = i === labels.length - 2;
+                    const isTol = i === labels.length - 1;
+                    if(isDig && c.d === null) ok=false;
+                    if(isTol && c.t===null) ok=false;
+                    if(ok) opts += `<option value="${c.n}">${c.n}</option>`;
+                });
+                div.innerHTML = `<select id="cs-${i}" onchange="updateColors()">${opts}</select>`;
+                wrap.appendChild(div);
+            });
+        }
+
+        function updateColors() {
+            const selects = Array.from(document.querySelectorAll('#color-ctrls select'));
+            const vals = selects.map(s => s.value);
+            const render = document.getElementById('bands-render');
+            render.innerHTML = '';
+
+            vals.forEach((v, i) => {
+                if(!v) return;
+                const c = COLORS.find(x => x.n === v);
+                const el = document.createElement('div');
+                let posClass = 'pos-1';
+                if(i === 1) posClass = 'pos-2';
+                if(i === 2) posClass = 'pos-3';
+                if(i === 3 && appState.mode === 5) posClass = 'pos-4';
+                if(i === vals.length - 1) posClass = 'pos-last';
+
+                el.className = `band ${posClass}`;
+                el.style.backgroundColor = c.h;
+                render.appendChild(el);
+            });
+
+            if(vals.some(v=>v==="")) return;
+            const d = vals.map(v => COLORS.find(x => x.n === v));
+            let r = appState.mode === 4 ? (d[0].d*10 + d[1].d) * d[2].m : (d[0].d*100 + d[1].d*10 + d[2].d) * d[3].m;
+            document.getElementById('res-disp').innerText = fmt(r) + " Ω";
+            document.getElementById('tol-disp').innerText = "±" + d[vals.length-1].t + "%";
+        }
+
+        function renderBlocks() {
+            const con = document.getElementById('blocks-container');
+            con.innerHTML = '';
+            appState.blocks.forEach((blk, bI) => {
+                const div = document.createElement('div');
+                div.style.background = '#1a1a1a';
+                div.style.padding = '10px';
+                div.style.marginBottom = '10px';
+                div.style.borderRadius = '5px';
+                
+                let inputs = '';
+                blk.r.forEach((val, rI) => {
+                    inputs += `<div class="input-row">
+                        <input type="number" value="${val}" oninput="setR(${bI},${rI},this.value)">
+                        <button onclick="delR(${bI},${rI})" style="background:red; color:white; border:none; padding:5px 10px;">X</button>
+                    </div>`;
+                });
+
+                div.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                        <strong>B${bI+1}</strong>
+                        <select onchange="setType(${bI},this.value)" style="width:auto; padding:2px;">
+                            <option value="series" ${blk.type==='series'?'selected':''}>Serie</option>
+                            <option value="parallel" ${blk.type==='parallel'?'selected':''}>Paralelo</option>
+                        </select>
+                    </div>
+                    ${inputs}
+                    <button onclick="addR(${bI})" style="width:100%; padding:5px; margin-top:5px;">+ Resistencia</button>
+                `;
+                con.appendChild(div);
+            });
+        }
+
+        const setR = (b,r,v) => { appState.blocks[b].r[r] = parseFloat(v)||0; solve(); };
+        const delR = (b,r) => { appState.blocks[b].r.splice(r,1); renderBlocks(); solve(); };
+        const addR = (b) => { appState.blocks[b].r.push(100); renderBlocks(); solve(); };
+        const setType = (b,v) => { appState.blocks[b].type = v; solve(); };
+        const addBlock = () => { appState.blocks.push({type:'series', r:[100]}); renderBlocks(); solve(); };
+        const popBlock = () => { appState.blocks.pop(); renderBlocks(); solve(); };
+
+        function solve() {
+            const Vin = parseFloat(document.getElementById('v-input').value) || 0;
+            let Rt = 0;
+            appState.blocks.forEach(b => {
+                let re = (b.type === 'series') ? b.r.reduce((a,c)=>a+c,0) : 1/(b.r.reduce((a,c)=>a+(1/c),0));
+                Rt += re || 0;
+            });
+
+            const It = Rt > 0 ? Vin / Rt : 0;
+            document.getElementById('rt-out').innerText = fmt(Rt) + " Ω";
+            document.getElementById('it-out').innerText = It.toFixed(3) + " A";
+            document.getElementById('pt-out').innerText = (Vin * It).toFixed(2) + " W";
+            document.getElementById('vt-out').innerText = Vin + " V";
+            
+            drawCanvas();
+        }
+
+        function drawCanvas() {
+            const cvs = document.getElementById('main-canvas');
+            const ctx = cvs.getContext('2d');
+            cvs.width = cvs.parentElement.offsetWidth;
+            cvs.height = 300;
+            
+            ctx.clearRect(0,0,cvs.width, cvs.height);
+            ctx.strokeStyle = "#00f2ff";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(10, 150);
+            ctx.lineTo(cvs.width - 10, 150);
+            ctx.stroke();
+            
+            ctx.fillStyle = "#888";
+            ctx.font = "12px Arial";
+            ctx.fillText("Esquema simplificado disponible en versión Desktop", 20, 50);
+        }
+
+        function fmt(n) {
+            if(n >= 1e6) return (n/1e6).toFixed(1) + "M";
+            if(n >= 1e3) return (n/1e3).toFixed(1) + "k";
+            return n.toFixed(1);
+        }
+
+        go('home');
+    </script>
+</body>
+</html>
